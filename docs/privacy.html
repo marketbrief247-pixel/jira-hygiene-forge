@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Jira License Hygiene &amp; Audit</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f5f7; color: #172b4d; margin: 0; padding: 36px 20px; line-height: 1.65; }
+    main { max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid #dfe1e6; border-radius: 8px; padding: 28px; }
+    h1 { margin-top: 0; }
+    h2 { font-size: 1.15rem; margin-top: 24px; }
+    .muted { color: #5e6c84; font-size: 13px; }
+    a { color: #0052cc; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="muted">Effective Date: December 24, 2026 · App: Jira License Hygiene &amp; Audit (Atlassian Forge) · Vendor: MarketBrief Dev</p>
+
+    <h2>1. Architecture &amp; Zero External Data Egress</h2>
+    <p>Jira License Hygiene &amp; Audit is built on <strong>Atlassian Forge</strong> and runs entirely inside Atlassian Cloud infrastructure. The app has <strong>no external servers</strong>, declares <strong>no outbound egress URLs</strong>, and never transmits customer or user data outside your Atlassian tenant.</p>
+
+    <h2>2. Data Accessed &amp; Stored</h2>
+    <ul>
+      <li><strong>Jira REST API (Read-Only):</strong> Reads user status, project metadata, filters, dashboards, and project role assignments via strictly read-only scopes (<code>read:jira-user</code>, <code>read:jira-work</code>).</li>
+      <li><strong>Persistent Storage (Forge KVS):</strong> Stores aggregate audit metrics (counts, estimated savings, capture dates) and point-in-time permission role snapshots inside Atlassian-managed Forge storage (<code>storage:app</code>) for up to <strong>400 days</strong>. User email addresses are <strong>never</strong> written to persistent storage.</li>
+    </ul>
+
+    <h2>3. Data Sharing &amp; Third Parties</h2>
+    <p>We do not sell, rent, share, or transfer any tenant data or personal information to third parties, advertisers, or analytics networks.</p>
+
+    <h2>4. Retention &amp; Deletion</h2>
+    <p>Audit history is automatically capped at the most recent 400 daily snapshots. Uninstalling the app from your Jira Cloud site terminates all app access; if you need explicit confirmation of data removal or have privacy questions, contact <a href="mailto:marketbrief247@gmail.com">marketbrief247@gmail.com</a>.</p>
+
+    <h2>5. Changes to This Policy</h2>
+    <p>Material updates will be published at this URL with a revised effective date.</p>
+
+    <p><a href="./index.html">&larr; Back to App Overview</a></p>
+  </main>
+</body>
+</html>

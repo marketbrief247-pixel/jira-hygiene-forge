@@ -1,0 +1,20 @@
+{
+  "name": "jira-hygiene-forge",
+  "version": "0.1.0",
+  "description": "Atlassian Forge app for Jira Cloud license waste detection, orphaned filter/dashboard cleanup, and 400-day permission drift audit snapshots.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/hygiene.test.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/kvs": "^2.1.5"
+  },
+  "devDependencies": {
+    "@forge/cli": "^14.2.0"
+  }
+}
