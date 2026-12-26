@@ -1,6 +1,8 @@
 import api, { route } from "@forge/api";
 import { kvs } from "@forge/kvs";
-import { buildHygieneAuditReport, formatCsvReport, formatMarkdownSummary, stripEmailsForStorage } from "./hygiene.js";
+import { buildHygieneAuditReport, formatCsvReport, formatMarkdownSummary, stripEmailsForStorage, isLicenseActive } from "./hygiene.js";
+
+export { isLicenseActive };
 
 const MAX_SNAPSHOT_HISTORY = 400; // exceed Jira Cloud native 180-day audit retention
 const STORAGE_KEY_LATEST = "hygiene:latest";
@@ -94,11 +96,22 @@ export async function runScheduledAudit() {
 }
 
 export async function handler(req) {
+  if (!isLicenseActive(req?.context)) {
+    return {
+      licensed: false,
+      licenseStatus: "inactive",
+      audit: null,
+      history: [],
+      message: "Active Atlassian Marketplace license required. Manage or start a trial in Jira Manage Apps."
+    };
+  }
+
   const action = req?.call?.functionKey || req?.payload?.action || "getLatest";
 
   if (action === "runAudit") {
     const audit = await executeAuditWithForgeClients();
     return {
+      licensed: true,
       audit,
       csv: formatCsvReport(audit),
       markdown: formatMarkdownSummary(audit)
@@ -107,10 +120,11 @@ export async function handler(req) {
 
   const audit = await kvs.get(STORAGE_KEY_LATEST);
   if (!audit) {
-    return { audit: null, history: [] };
+    return { licensed: true, audit: null, history: [] };
   }
   const history = (await kvs.get(STORAGE_KEY_HISTORY)) || [];
   return {
+    licensed: true,
     audit,
     history,
     csv: formatCsvReport(audit),

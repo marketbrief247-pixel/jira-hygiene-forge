@@ -8,13 +8,16 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "test": "node --test test/hygiene.test.mjs"
+    "test": "node --test test/hygiene.test.mjs",
+    "build:ui": "esbuild static/admin-ui/src/main.js --bundle --outfile=static/admin-ui/app.js --format=iife --target=es2020"
   },
   "dependencies": {
     "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
     "@forge/kvs": "^2.1.5"
   },
   "devDependencies": {
-    "@forge/cli": "^14.2.0"
+    "@forge/cli": "^14.2.0",
+    "esbuild": "^0.28.2"
   }
 }

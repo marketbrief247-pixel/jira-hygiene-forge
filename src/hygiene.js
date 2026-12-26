@@ -327,3 +327,15 @@ export function stripEmailsForStorage(audit) {
     }
   };
 }
+
+/**
+ * Determine whether the current Forge execution context has an active license.
+ * Returns false ONLY when Forge explicitly reports license.isActive === false,
+ * so dev/staging installs (license undefined) and active trials/subscriptions remain accessible.
+ */
+export function isLicenseActive(context) {
+  if (context?.license && context.license.isActive === false) {
+    return false;
+  }
+  return true;
+}

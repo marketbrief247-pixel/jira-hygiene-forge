@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jira Cloud License Hygiene &amp; Audit Snapshots</title>
   <style>
@@ -11,7 +10,9 @@
     h1 { font-size: 20px; margin: 0; }
     .sub { color: #5e6c84; font-size: 13px; margin-top: 2px; }
     button { background: #0052cc; color: #fff; border: none; border-radius: 4px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     button.secondary { background: #fff; color: #172b4d; border: 1px solid #dfe1e6; }
+    .banner-warn { display: none; background: #fffae6; border: 1px solid #ffe380; color: #172b4d; border-radius: 6px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; font-weight: 500; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .card { background: #fff; border: 1px solid #dfe1e6; border-radius: 6px; padding: 14px; }
     .label { color: #5e6c84; font-size: 12px; text-transform: uppercase; font-weight: 600; }
@@ -34,6 +35,8 @@
     </div>
   </div>
 
+  <div id="licenseBanner" class="banner-warn"></div>
+
   <div class="grid">
     <div class="card"><div class="label">Reclaimable Seats</div><div class="val" id="kpiSeats">—</div></div>
     <div class="card"><div class="label">Est. Annual Savings</div><div class="val" id="kpiSavings">—</div></div>
@@ -46,6 +49,7 @@
     <div class="sub">Tracks point-in-time project permissions beyond Jira Cloud's 180-day native audit log window and surfaces unused seats and orphaned filters/dashboards for cleanup.</div>
   </div>
 
-  <pre id="output" class="card" style="white-space:pre-wrap;font-size:12px;">Deploy via Atlassian Forge CLI (forge register &amp;&amp; forge deploy) to load live tenant data.</pre>
+  <pre id="output" class="card" style="white-space:pre-wrap;font-size:12px;">Loading latest Jira hygiene snapshot...</pre>
+  <script src="./app.js"></script>
 </body>
 </html>

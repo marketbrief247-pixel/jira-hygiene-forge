@@ -8,7 +8,8 @@ import {
   buildHygieneAuditReport,
   formatCsvReport,
   formatMarkdownSummary,
-  stripEmailsForStorage
+  stripEmailsForStorage,
+  isLicenseActive
 } from "../src/hygiene.js";
 
 describe("Jira Cloud License Hygiene & Audit Engine", () => {
@@ -140,5 +141,21 @@ describe("Jira Cloud License Hygiene & Audit Engine", () => {
     });
     assert.equal("emailAddress" in sanitized.licenses.reclaimableUsers[0], false);
     assert.equal(sanitized.licenses.reclaimableUsers[0].accountId, "u2");
+  });
+
+  it("evaluates Forge license state safely and gates unlicensed production calls", async () => {
+    assert.equal(isLicenseActive(undefined), true);
+    assert.equal(isLicenseActive({}), true);
+    assert.equal(isLicenseActive({ license: { isActive: true } }), true);
+    assert.equal(isLicenseActive({ license: { isActive: false } }), false);
+
+    const { handler } = await import("../src/index.js");
+    const res = await handler({
+      context: { license: { isActive: false } },
+      payload: { action: "runAudit" }
+    });
+    assert.equal(res.licensed, false);
+    assert.equal(res.licenseStatus, "inactive");
+    assert.equal(res.audit, null);
   });
 });
