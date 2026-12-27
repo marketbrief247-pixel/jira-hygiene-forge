@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jira License Hygiene &amp; Audit — Atlassian Forge App</title>
+  <meta name="description" content="Detect inactive Jira Cloud seats, reclaim orphaned filters and dashboards, and retain 400-day permission drift snapshots inside Atlassian Forge for SOC 2, ISO 27001, and DORA audits." />
+  <link rel="canonical" href="https://marketbrief247-pixel.github.io/jira-hygiene-forge/" />
+  <meta property="og:title" content="Jira License Hygiene &amp; Audit — Atlassian Forge App" />
+  <meta property="og:description" content="Detect inactive Jira Cloud seats, reclaim orphaned filters and dashboards, and keep 400-day permission drift snapshots with zero external data egress." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://marketbrief247-pixel.github.io/jira-hygiene-forge/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Jira License Hygiene & Audit","applicationCategory":"BusinessApplication","operatingSystem":"Atlassian Jira Cloud (Forge)","url":"https://marketbrief247-pixel.github.io/jira-hygiene-forge/","description":"Detect inactive Jira Cloud seats, reclaim orphaned filters and dashboards, and keep 400-day point-in-time permission drift snapshots inside Atlassian Forge."}</script>
   <style>
     :root { --bg: #f4f5f7; --card: #ffffff; --border: #dfe1e6; --fg: #172b4d; --muted: #5e6c84; --accent: #0052cc; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); margin: 0; padding: 36px 20px; line-height: 1.6; }
@@ -15,6 +22,11 @@
     .badge { display: inline-block; background: #deebff; color: #0747a6; font-weight: 600; font-size: 12px; padding: 3px 9px; border-radius: 99px; margin-bottom: 10px; }
     a { color: var(--accent); }
     nav { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+    .calc-field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .calc-field input, .calc-field select { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; background: #fff; color: var(--fg); }
+    .calc-out { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .calc-val { font-size: 1.35rem; font-weight: 700; color: var(--accent); }
   </style>
 </head>
 <body>
@@ -38,7 +50,61 @@
         <li><strong>Read-Only &amp; Tenant-Native:</strong> Uses strictly read-only Jira scopes plus Atlassian Forge Key-Value Store. No data ever leaves Atlassian infrastructure.</li>
       </ul>
     </div>
+    <div class="card">
+      <h2>Jira Cloud Inactive Seat Waste Calculator</h2>
+      <p class="muted" style="margin:0;">Estimate how much annual Jira Cloud license spend you could reclaim by auditing seats inactive for 90+ days.</p>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="jhUsers">Total Licensed Users</label>
+          <input id="jhUsers" type="number" min="1" step="1" value="100" />
+        </div>
+        <div class="calc-field">
+          <label for="jhPct">Inactive 90d+ (%)</label>
+          <input id="jhPct" type="number" min="1" max="100" step="1" value="12" />
+        </div>
+        <div class="calc-field">
+          <label for="jhRate">Jira Cloud Plan Rate</label>
+          <select id="jhRate">
+            <option value="8.15" selected>Jira Standard ($8.15/user/mo)</option>
+            <option value="16.00">Jira Premium ($16.00/user/mo)</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-out">
+        <div><span class="muted">Reclaimable Seats:</span><br /><span id="jhSeats" class="calc-val">12</span></div>
+        <div><span class="muted">Monthly Savings:</span><br /><span id="jhMonthly" class="calc-val">$97.80</span></div>
+        <div><span class="muted">Annual Savings:</span><br /><span id="jhAnnual" class="calc-val">$1,173.60</span></div>
+      </div>
+    </div>
     <footer class="muted" style="font-size:13px;">Published by MarketBrief Dev · Support: <a href="mailto:marketbrief247@gmail.com">marketbrief247@gmail.com</a></footer>
   </main>
+  <script>
+    (function () {
+      var usersEl = document.getElementById("jhUsers");
+      var pctEl = document.getElementById("jhPct");
+      var rateEl = document.getElementById("jhRate");
+      var seatsEl = document.getElementById("jhSeats");
+      var monthlyEl = document.getElementById("jhMonthly");
+      var annualEl = document.getElementById("jhAnnual");
+      function formatUsd(n) {
+        return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function update() {
+        var users = Math.max(0, Number(usersEl.value) || 0);
+        var pct = Math.min(100, Math.max(0, Number(pctEl.value) || 0));
+        var rate = Number(rateEl.value) || 8.15;
+        var seats = Math.round(users * (pct / 100));
+        var monthly = seats * rate;
+        var annual = monthly * 12;
+        seatsEl.textContent = String(seats);
+        monthlyEl.textContent = formatUsd(monthly);
+        annualEl.textContent = formatUsd(annual);
+      }
+      usersEl.addEventListener("input", update);
+      pctEl.addEventListener("input", update);
+      rateEl.addEventListener("change", update);
+      update();
+    })();
+  </script>
 </body>
 </html>
